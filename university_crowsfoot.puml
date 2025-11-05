@@ -1,0 +1,54 @@
+@startuml
+' Agata_Fietko ERD - Crow's Foot style (PlantUML)
+left to right direction
+
+entity "Student" as Student {
+  * student_id : INTEGER
+  --
+  name : VARCHAR(100)
+  email : VARCHAR(100)
+  enrollment_date : DATE
+  major : VARCHAR(50)
+  year : INTEGER
+}
+
+entity "Enrollment" as Enrollment {
+  * enrollment_id : INTEGER
+  --
+  student_id : INTEGER
+  course_id : VARCHAR(10)
+  grade : VARCHAR(2)
+}
+
+entity "Course" as Course {
+  * course_id : VARCHAR(10)
+  --
+  course_name : VARCHAR(200)
+  credits : INTEGER
+  department_id : VARCHAR(10)
+  instructor_id : INTEGER
+}
+
+entity "Instructor" as Instructor {
+  * instructor_id : INTEGER
+  --
+  name : VARCHAR(100)
+  email : VARCHAR(100)
+  department_id : VARCHAR(10)
+}
+
+entity "Department" as Department {
+  * department_id : VARCHAR(10)
+  --
+  name : VARCHAR(100)
+  location : VARCHAR(100)
+}
+
+' Relationships with crow's foot notation symbols and multiplicities
+Student ||--o{ Enrollment : "1" "0..N"
+Enrollment }o--|| Course : "0..N" "1"
+Course }o--|| Instructor : "0..N" "1"
+Course }o--|| Department : "0..N" "1"
+Instructor }o--|| Department : "0..N" "1"
+
+@enduml

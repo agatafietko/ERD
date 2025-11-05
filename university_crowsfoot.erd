@@ -1,4 +1,4 @@
-erdiagram UniversityModel
+erdiagram Agata_Fietko
 notation=crowsfoot
 
 entity Student {
